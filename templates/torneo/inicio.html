@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block titulo %}Inicio{% endblock %}
+{% block contenido %}
+<section class="hero">
+  <h1>Torneo de Artes Marciales</h1>
+  <p>Consulta a los peleadores, los próximos duelos y los resultados de cada combate.</p>
+</section>
+
+<section class="stats">
+  <div class="stat"><strong>{{ total_peleadores }}</strong><span>Peleadores activos</span></div>
+  <div class="stat"><strong>{{ total_programados }}</strong><span>Duelos programados</span></div>
+  <div class="stat"><strong>{{ total_finalizados }}</strong><span>Duelos concluidos</span></div>
+</section>
+
+<div class="dos-col">
+  <section class="tarjeta">
+    <h2>Próximos duelos</h2>
+    {% for d in proximos %}
+      <a class="fila-duelo" href="{{ d.get_absolute_url }}">
+        <span class="vs">{{ d.peleador_1.alias }} <em>vs</em> {{ d.peleador_2.alias }}</span>
+        <span class="meta">{{ d.fecha|date:"d/m/Y" }} · {{ d.hora|time:"H:i" }} · {{ d.get_ronda_display }}</span>
+        <span class="badge badge-{{ d.estado }}">{{ d.get_estado_display }}</span>
+      </a>
+    {% empty %}
+      <p class="vacio">No hay duelos próximos.</p>
+    {% endfor %}
+    <a class="ver-mas" href="{% url 'torneo:duelo_lista' %}?vista=proximos">Ver todos los duelos »</a>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Últimos resultados</h2>
+    {% for r in ultimos_resultados %}
+      <a class="fila-duelo" href="{{ r.duelo.get_absolute_url }}">
+        <span class="vs">🏆 {{ r.ganador.alias }}</span>
+        <span class="meta">venció a {{ r.perdedor.alias }} por {{ r.get_tipo_victoria_display|lower }} · {{ r.duracion_minutos }} min</span>
+      </a>
+    {% empty %}
+      <p class="vacio">Aún no hay resultados.</p>
+    {% endfor %}
+    <a class="ver-mas" href="{% url 'torneo:resultado_lista' %}">Ver todos los resultados »</a>
+  </section>
+</div>
+
+{% if ranking %}
+<section class="tarjeta">
+  <h2>Más victorias</h2>
+  <ol class="ranking">
+    {% for p in ranking %}<li><a href="{{ p.get_absolute_url }}">{{ p.alias }}</a> <span>{{ p.n }} victoria{{ p.n|pluralize }}</span></li>{% endfor %}
+  </ol>
+</section>
+{% endif %}
+{% endblock %}

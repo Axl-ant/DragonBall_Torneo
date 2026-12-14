@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titulo %}No encontrado{% endblock %}
+{% block contenido %}
+<section class="tarjeta centro">
+  <h1>404 · Página no encontrada</h1>
+  <p>El elemento que buscas no existe o fue eliminado.</p>
+  <a class="btn" href="{% url 'torneo:inicio' %}">Volver al inicio</a>
+</section>
+{% endblock %}

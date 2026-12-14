@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titulo %}Acceso denegado{% endblock %}
+{% block contenido %}
+<section class="tarjeta centro">
+  <h1>403 · Acceso denegado</h1>
+  <p>Tu cuenta no tiene permiso para realizar esta operación de administración.</p>
+  <a class="btn" href="{% url 'torneo:inicio' %}">Volver al inicio</a>
+</section>
+{% endblock %}

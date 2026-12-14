@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block titulo %}{% if editando %}Editar resultado{% else %}Registrar resultado{% endif %}{% endblock %}
+{% block contenido %}
+<section class="tarjeta">
+  <h1>{% if editando %}Editar resultado{% else %}Registrar resultado{% endif %}</h1>
+  <p class="resumen-duelo">
+    <strong>{{ duelo.peleador_1.alias }}</strong> <em>vs</em> <strong>{{ duelo.peleador_2.alias }}</strong>
+    · {{ duelo.fecha|date:"d/m/Y" }} {{ duelo.hora|time:"H:i" }} · {{ duelo.arena }} · {{ duelo.get_ronda_display }}
+  </p>
+  <form method="post">
+    {% csrf_token %}
+    {% include "_form.html" %}
+    <p class="nota">Al guardar, el estado final del duelo será <strong>Finalizado</strong>.</p>
+    <div class="acciones">
+      <button type="submit" class="btn">Guardar resultado</button>
+      <a class="btn btn-sec" href="{{ duelo.get_absolute_url }}">Cancelar</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

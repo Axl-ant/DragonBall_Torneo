@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Crear cuenta{% endblock %}
+{% block contenido %}
+<section class="tarjeta angosta">
+  <h1>Crear cuenta</h1>
+  <form method="post">
+    {% csrf_token %}
+    {% include "_form.html" %}
+    <div class="acciones">
+      <button type="submit" class="btn">Registrarme</button>
+    </div>
+  </form>
+  <p class="nota">¿Ya tienes cuenta? <a href="{% url 'cuentas:login' %}">Inicia sesión</a>.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}{% if object %}Editar peleador{% else %}Nuevo peleador{% endif %}{% endblock %}
+{% block contenido %}
+<section class="tarjeta">
+  <h1>{% if object %}Editar a {{ object.alias }}{% else %}Registrar peleador{% endif %}</h1>
+  <form method="post">
+    {% csrf_token %}
+    {% include "_form.html" %}
+    <div class="acciones">
+      <button type="submit" class="btn">Guardar</button>
+      <a class="btn btn-sec" href="{% if object %}{{ object.get_absolute_url }}{% else %}{% url 'torneo:peleador_lista' %}{% endif %}">Cancelar</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,66 @@
+digraph ER {
+  rankdir=LR; splines=true; nodesep=0.8; ranksep=1.8;
+  graph [fontname="Helvetica", bgcolor="white", pad=0.4];
+  node  [shape=plain, fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=10, color="#1b3a8a", penwidth=1.6];
+
+  USUARIO [label=<
+  <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD BGCOLOR="#1b3a8a"><FONT COLOR="white"><B>USUARIO</B><BR/>(cuentas_usuario)</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT" PORT="id"><B>PK</B> id</TD></TR>
+    <TR><TD ALIGN="LEFT">nombre</TD></TR>
+    <TR><TD ALIGN="LEFT">email (único)</TD></TR>
+    <TR><TD ALIGN="LEFT">password (hash)</TD></TR>
+    <TR><TD ALIGN="LEFT">is_active · is_staff · is_superuser</TD></TR>
+    <TR><TD ALIGN="LEFT">date_joined</TD></TR>
+  </TABLE>>];
+
+  PELEADOR [label=<
+  <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD BGCOLOR="#f58220"><FONT COLOR="white"><B>PELEADOR</B><BR/>(torneo_peleador)</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT" PORT="id"><B>PK</B> id</TD></TR>
+    <TR><TD ALIGN="LEFT">nombre</TD></TR>
+    <TR><TD ALIGN="LEFT">alias (único, sin mayús.)</TD></TR>
+    <TR><TD ALIGN="LEFT">universo</TD></TR>
+    <TR><TD ALIGN="LEFT">raza</TD></TR>
+    <TR><TD ALIGN="LEFT">edad (1–10000)</TD></TR>
+    <TR><TD ALIGN="LEFT">categoria</TD></TR>
+    <TR><TD ALIGN="LEFT">experiencia</TD></TR>
+    <TR><TD ALIGN="LEFT">estado (activo/inactivo)</TD></TR>
+    <TR><TD ALIGN="LEFT">creado_en</TD></TR>
+  </TABLE>>];
+
+  DUELO [label=<
+  <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD BGCOLOR="#f58220"><FONT COLOR="white"><B>DUELO</B><BR/>(torneo_duelo)</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT" PORT="id"><B>PK</B> id</TD></TR>
+    <TR><TD ALIGN="LEFT" PORT="p1"><B>FK</B> peleador_1_id</TD></TR>
+    <TR><TD ALIGN="LEFT" PORT="p2"><B>FK</B> peleador_2_id</TD></TR>
+    <TR><TD ALIGN="LEFT">fecha</TD></TR>
+    <TR><TD ALIGN="LEFT">hora</TD></TR>
+    <TR><TD ALIGN="LEFT">arena</TD></TR>
+    <TR><TD ALIGN="LEFT">ronda</TD></TR>
+    <TR><TD ALIGN="LEFT">estado (programado/en_curso/<BR ALIGN="LEFT"/>finalizado/cancelado)</TD></TR>
+    <TR><TD ALIGN="LEFT">CHECK peleador_1 ≠ peleador_2</TD></TR>
+  </TABLE>>];
+
+  RESULTADO [label=<
+  <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD BGCOLOR="#1f9d55"><FONT COLOR="white"><B>RESULTADO</B><BR/>(torneo_resultado)</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT" PORT="id"><B>PK</B> id</TD></TR>
+    <TR><TD ALIGN="LEFT" PORT="duelo"><B>FK</B> duelo_id (único, 1:1)</TD></TR>
+    <TR><TD ALIGN="LEFT" PORT="ganador"><B>FK</B> ganador_id</TD></TR>
+    <TR><TD ALIGN="LEFT">tipo_victoria</TD></TR>
+    <TR><TD ALIGN="LEFT">duracion_minutos (1–600)</TD></TR>
+    <TR><TD ALIGN="LEFT">observaciones</TD></TR>
+    <TR><TD ALIGN="LEFT">registrado_en</TD></TR>
+  </TABLE>>];
+
+  DUELO -> PELEADOR [label="peleador_1  (N : 1)", dir=both, arrowtail=crow, arrowhead=tee];
+  DUELO -> PELEADOR [label="peleador_2  (N : 1)", dir=both, arrowtail=crow, arrowhead=tee, style=dashed];
+  RESULTADO -> DUELO [label="duelo  (1 : 1)", dir=both, arrowtail=tee, arrowhead=tee];
+  RESULTADO -> PELEADOR [label="ganador  (N : 1)", dir=both, arrowtail=crow, arrowhead=tee, color="#1f9d55", fontcolor="#1f9d55"];
+
+  NOTA [shape=note, fontsize=10, label="USUARIO administra el sistema.\nNo tiene relación con PELEADOR:\nson entidades distintas.", style=filled, fillcolor="#fff3e0"];
+  USUARIO -> NOTA [style=dotted, arrowhead=none, color="#999999"];
+}

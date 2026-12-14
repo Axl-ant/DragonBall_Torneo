@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block titulo %}{{ peleador.alias }}{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <h1>{{ peleador.nombre }} <small class="alias">«{{ peleador.alias }}»</small></h1>
+  <span class="badge badge-{{ peleador.estado }} grande">{{ peleador.get_estado_display }}</span>
+</div>
+
+<section class="tarjeta">
+  <dl class="datos">
+    <div><dt>Universo / planeta</dt><dd>{{ peleador.universo }}</dd></div>
+    <div><dt>Raza o especie</dt><dd>{{ peleador.raza }}</dd></div>
+    <div><dt>Edad</dt><dd>{{ peleador.edad }} años</dd></div>
+    <div><dt>Categoría</dt><dd>{{ peleador.get_categoria_display }}</dd></div>
+    <div><dt>Experiencia</dt><dd>{{ peleador.get_experiencia_display }}</dd></div>
+    <div><dt>Combates / victorias</dt><dd>{{ combates }} / {{ victorias }}</dd></div>
+  </dl>
+
+  {% if perms.torneo.change_peleador or perms.torneo.delete_peleador %}
+  <div class="acciones">
+    {% if perms.torneo.change_peleador %}
+      <a class="btn" href="{% url 'torneo:peleador_editar' peleador.pk %}">Editar</a>
+      <form method="post" action="{% url 'torneo:peleador_estado' peleador.pk %}" class="inline">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-sec">{% if peleador.activo %}Dar de baja{% else %}Reactivar{% endif %}</button>
+      </form>
+    {% endif %}
+    {% if perms.torneo.delete_peleador %}
+      <a class="btn btn-peligro" href="{% url 'torneo:peleador_eliminar' peleador.pk %}">Eliminar</a>
+    {% endif %}
+  </div>
+  {% endif %}
+</section>
+
+<section class="tarjeta">
+  <h2>Duelos</h2>
+  {% for d in duelos %}
+    <a class="fila-duelo" href="{{ d.get_absolute_url }}">
+      <span class="vs">{{ d.peleador_1.alias }} <em>vs</em> {{ d.peleador_2.alias }}</span>
+      <span class="meta">{{ d.fecha|date:"d/m/Y" }} · {{ d.get_ronda_display }}</span>
+      <span class="badge badge-{{ d.estado }}">{{ d.get_estado_display }}</span>
+    </a>
+  {% empty %}<p class="vacio">Este peleador aún no tiene duelos.</p>{% endfor %}
+</section>
+<p><a href="{% url 'torneo:peleador_lista' %}">« Volver al listado</a></p>
+{% endblock %}

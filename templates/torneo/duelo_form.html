@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}{% if object %}Editar duelo{% else %}Programar duelo{% endif %}{% endblock %}
+{% block contenido %}
+<section class="tarjeta">
+  <h1>{% if object %}Editar duelo{% else %}Programar duelo{% endif %}</h1>
+  <form method="post" id="form-duelo">
+    {% csrf_token %}
+    {% include "_form.html" %}
+    <div class="acciones">
+      <button type="submit" class="btn">Guardar</button>
+      <a class="btn btn-sec" href="{% if object %}{{ object.get_absolute_url }}{% else %}{% url 'torneo:duelo_lista' %}{% endif %}">Cancelar</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

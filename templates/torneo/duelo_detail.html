@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block titulo %}{{ duelo }}{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <h1>Detalle del duelo</h1>
+  <span class="badge badge-{{ duelo.estado }} grande">{{ duelo.get_estado_display }}</span>
+</div>
+
+<section class="tarjeta">
+  <div class="marcador">
+    <a href="{{ duelo.peleador_1.get_absolute_url }}" class="lado {% if duelo.resultado and duelo.resultado.ganador_id == duelo.peleador_1_id %}ganador{% endif %}">{{ duelo.peleador_1.alias }}<small>{{ duelo.peleador_1.nombre }}</small></a>
+    <span class="vs-grande">VS</span>
+    <a href="{{ duelo.peleador_2.get_absolute_url }}" class="lado {% if duelo.resultado and duelo.resultado.ganador_id == duelo.peleador_2_id %}ganador{% endif %}">{{ duelo.peleador_2.alias }}<small>{{ duelo.peleador_2.nombre }}</small></a>
+  </div>
+  <dl class="datos">
+    <div><dt>Fecha</dt><dd>{{ duelo.fecha|date:"d/m/Y" }}</dd></div>
+    <div><dt>Hora</dt><dd>{{ duelo.hora|time:"H:i" }}</dd></div>
+    <div><dt>Arena</dt><dd>{{ duelo.arena }}</dd></div>
+    <div><dt>Ronda</dt><dd>{{ duelo.get_ronda_display }}</dd></div>
+  </dl>
+  {% if perms.torneo.change_duelo or perms.torneo.delete_duelo %}
+  <div class="acciones">
+    {% if perms.torneo.change_duelo %}<a class="btn" href="{% url 'torneo:duelo_editar' duelo.pk %}">Editar duelo</a>{% endif %}
+    {% if perms.torneo.delete_duelo %}<a class="btn btn-peligro" href="{% url 'torneo:duelo_eliminar' duelo.pk %}">Eliminar</a>{% endif %}
+  </div>
+  {% endif %}
+</section>
+
+<section class="tarjeta">
+  <h2>Resultado</h2>
+  {% if duelo.resultado %}
+    {% with r=duelo.resultado %}
+    <dl class="datos">
+      <div><dt>Ganador</dt><dd>🏆 {{ r.ganador.nombre }} («{{ r.ganador.alias }}»)</dd></div>
+      <div><dt>Tipo de victoria</dt><dd>{{ r.get_tipo_victoria_display }}</dd></div>
+      <div><dt>Duración</dt><dd>{{ r.duracion_minutos }} minutos</dd></div>
+      <div><dt>Estado final</dt><dd>{{ duelo.get_estado_display }}</dd></div>
+    </dl>
+    {% if r.observaciones %}<p class="obs"><strong>Observaciones:</strong> {{ r.observaciones|linebreaksbr }}</p>{% endif %}
+    <div class="acciones">
+      {% if perms.torneo.change_resultado %}<a class="btn" href="{% url 'torneo:resultado_editar' r.pk %}">Editar resultado</a>{% endif %}
+      {% if perms.torneo.delete_resultado %}<a class="btn btn-peligro" href="{% url 'torneo:resultado_eliminar' r.pk %}">Eliminar resultado</a>{% endif %}
+    </div>
+    {% endwith %}
+  {% elif duelo.estado == 'cancelado' %}
+    <p class="vacio">Este duelo fue cancelado: no admite resultado.</p>
+  {% else %}
+    <p class="vacio">Aún no hay resultado registrado.</p>
+    {% if perms.torneo.add_resultado %}
+      <a class="btn" href="{% url 'torneo:resultado_crear' duelo.pk %}">Registrar resultado</a>
+    {% endif %}
+  {% endif %}
+</section>
+<p><a href="{% url 'torneo:duelo_lista' %}">« Volver a duelos</a></p>
+{% endblock %}

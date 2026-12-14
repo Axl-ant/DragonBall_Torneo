@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block titulo %}Peleadores{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <h1>Peleadores</h1>
+  {% if perms.torneo.add_peleador %}<a class="btn" href="{% url 'torneo:peleador_crear' %}">+ Nuevo peleador</a>{% endif %}
+</div>
+
+<form method="get" class="filtros">
+  <input type="search" name="q" value="{{ q }}" placeholder="Buscar por nombre, alias, raza o universo">
+  <select name="estado">
+    <option value="">Todos los estados</option>
+    {% for v, l in estados %}<option value="{{ v }}" {% if v == estado_sel %}selected{% endif %}>{{ l }}</option>{% endfor %}
+  </select>
+  <select name="categoria">
+    <option value="">Todas las categorías</option>
+    {% for v, l in categorias %}<option value="{{ v }}" {% if v == categoria_sel %}selected{% endif %}>{{ l }}</option>{% endfor %}
+  </select>
+  <button class="btn btn-sec" type="submit">Filtrar</button>
+</form>
+
+<div class="tabla-wrap">
+<table class="tabla">
+  <thead><tr><th>Nombre</th><th>Alias</th><th>Raza</th><th>Procedencia</th><th>Categoría</th><th>Experiencia</th><th>Estado</th><th></th></tr></thead>
+  <tbody>
+  {% for p in peleadores %}
+    <tr>
+      <td><a href="{{ p.get_absolute_url }}">{{ p.nombre }}</a></td>
+      <td>{{ p.alias }}</td><td>{{ p.raza }}</td><td>{{ p.universo }}</td>
+      <td>{{ p.get_categoria_display }}</td><td>{{ p.get_experiencia_display }}</td>
+      <td><span class="badge badge-{{ p.estado }}">{{ p.get_estado_display }}</span></td>
+      <td class="acc">
+        <a href="{{ p.get_absolute_url }}">Ver</a>
+        {% if perms.torneo.change_peleador %}<a href="{% url 'torneo:peleador_editar' p.pk %}">Editar</a>{% endif %}
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="8" class="vacio">No se encontraron peleadores.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% include "_paginacion.html" %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{# Dibuja un formulario de Django con etiquetas, ayudas y errores (parcial reutilizable). #}
+{% if form.non_field_errors %}
+  <div class="alerta alerta-error">
+    {% for e in form.non_field_errors %}<div>{{ e }}</div>{% endfor %}
+  </div>
+{% endif %}
+<div class="rejilla-form">
+  {% for campo in form %}
+    <div class="campo {% if campo.errors %}con-error{% endif %} {% if campo.name == 'observaciones' or campo.name == 'arena' %}ancho{% endif %}">
+      <label for="{{ campo.id_for_label }}">{{ campo.label }}{% if campo.field.required %} <span class="req" title="Obligatorio">*</span>{% endif %}</label>
+      {{ campo }}
+      {% if campo.help_text %}<small class="ayuda">{{ campo.help_text|safe }}</small>{% endif %}
+      {% for e in campo.errors %}<small class="error">{{ e }}</small>{% endfor %}
+    </div>
+  {% endfor %}
+</div>

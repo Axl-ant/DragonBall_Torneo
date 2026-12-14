@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block titulo %}Resultados{% endblock %}
+{% block contenido %}
+<h1>Resultados de los combates</h1>
+
+<div class="tabla-wrap">
+<table class="tabla">
+  <thead><tr><th>Fecha</th><th>Combate</th><th>Ganador</th><th>Victoria</th><th>Duración</th><th>Ronda</th></tr></thead>
+  <tbody>
+  {% for r in resultados %}
+    <tr>
+      <td>{{ r.duelo.fecha|date:"d/m/Y" }}</td>
+      <td><a href="{{ r.duelo.get_absolute_url }}">{{ r.duelo.peleador_1.alias }} <em>vs</em> {{ r.duelo.peleador_2.alias }}</a></td>
+      <td>🏆 <strong>{{ r.ganador.alias }}</strong></td>
+      <td>{{ r.get_tipo_victoria_display }}</td>
+      <td>{{ r.duracion_minutos }} min</td>
+      <td>{{ r.duelo.get_ronda_display }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6" class="vacio">Todavía no se han registrado resultados.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% include "_paginacion.html" %}
+
+{% if ranking %}
+<section class="tarjeta">
+  <h2>Tabla de victorias</h2>
+  <ol class="ranking">
+    {% for p in ranking %}<li><a href="{{ p.get_absolute_url }}">{{ p.alias }}</a> <span>{{ p.n }} victoria{{ p.n|pluralize }}</span></li>{% endfor %}
+  </ol>
+</section>
+{% endif %}
+{% endblock %}
